@@ -8,11 +8,13 @@ To avoid internet or slow network protocols, we use Memory-Mapped Files (mmap). 
 
 ------------------------------
 
-## High-Performance Video Pipeline: Java UI + Python Logic## Step 1: Setup a Shared Memory File
+## High-Performance Video Pipeline: Java UI + Python Logic
+
+### Step 1: Setup a Shared Memory File
 
 First, create a placeholder file on your local disk that will act as the "shared RAM." A standard 720p frame (1280x720) in RGB requires roughly 2.76 MB.
 
-### Step 1: Create a 4MB file (room for metadata + 720p frame)
+#### Create a 4MB file (room for metadata + 720p frame)
 
 ```bash
 head -c 4194304 /dev/zero > shared_video.dat
@@ -20,7 +22,7 @@ head -c 4194304 /dev/zero > shared_video.dat
 
 ------------------------------
 
-## Step 2: Python Video Processor
+### Step 2: Python Video Processor
 
 The Python script will "attach" to the file and wait for Java to write data. We use [NumPy](https://numpy.org/) to treat the shared memory as a live image array.
 
@@ -53,7 +55,7 @@ process_video()
 
 ------------------------------
 
-## Step 3: Java Front End (User Input/Output)
+### Step 3: Java Front End (User Input/Output)
 
 In Java, we use [FileChannel](https://docs.oracle.com/javase/8/docs/api/java/nio/channels/FileChannel.html) to map the same file. This allows Java to "paint" frames from the webcam directly into Python's reach.
 VideoApp.java (Conceptual)
@@ -91,7 +93,7 @@ public class VideoApp {
 
 ------------------------------
 
-## Step 4: Managing Synchronization
+### Step 4: Managing Synchronization
 
 Since both programs are "racing" to the same memory, you need a way to tell Python when a new frame is ready.
 
