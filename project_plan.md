@@ -27,7 +27,11 @@ head -c 4194304 /dev/zero > shared_video.dat
 The Python script will "attach" to the file and wait for Java to write data. We use [NumPy](https://numpy.org/) to treat the shared memory as a live image array.
 
 ```python
-import mmapimport numpy as npimport cv2import time
+import mmap
+import numpy as np
+import cv2
+import time
+
 def process_video():
     with open("shared_video.dat", "r+b") as f:
         # Map the file into memory
@@ -61,7 +65,10 @@ In Java, we use [FileChannel](https://docs.oracle.com/javase/8/docs/api/java/nio
 VideoApp.java (Conceptual)
 
 ```java
-import java.io.RandomAccessFile;import java.nio.MappedByteBuffer;import java.nio.channels.FileChannel;
+import java.io.RandomAccessFile;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+
 public class VideoApp {
     public void startApp() throws Exception {
         RandomAccessFile memoryFile = new RandomAccessFile("shared_video.dat", "rw");
@@ -73,7 +80,7 @@ public class VideoApp {
 
         // 2. Main UI Loop
         while (true) {
-            byte[] webcamFrame = captureFromWebcam(); // Use a lib like Sarxos
+            byte[] webcamFrame = captureFromWebcam();
             
             // 3. WRITE to Python
             buffer.position(0);
