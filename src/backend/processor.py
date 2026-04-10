@@ -5,8 +5,8 @@ import numpy as np
 import mmap
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
-import mathhelpers
-import renderinghelpers
+import src.scripts.mathhelpers as mathhelpers
+import src.scripts.renderinghelpers as renderinghelpers
 
 hand_base_options = python.BaseOptions(model_asset_path="assets/hand_landmarker.task")
 hand_options = vision.HandLandmarkerOptions(base_options=hand_base_options,
